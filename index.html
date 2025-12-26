@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            text-decoration: none;
+            list-style: none;
+        }
+
+        body {
+            width: 100vw;
+            overflow-x: hidden;
+        }
+
+        /* 서브메뉴 시작 */
+        .submenuBox {
+            width: 100%;
+            height: 950px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            background-color: gold;
+        }
+
+        .bigBox {
+            display: none;
+        }
+
+        .bigBox.on {
+            display: block;
+        }
+
+        aside {
+            width: 50%;
+            height: 100%;
+            background-color: black;
+            color: white;
+            position: relative;
+        }
+
+        .logo2 {
+            font-size: 30px;
+            padding: 120px 0 0 150px;
+        }
+
+        .door {
+            padding: 120px 0 0 150px;
+            font-size: 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            font-weight: lighter;
+        }
+
+        .snss {
+            width: 10%;
+            height: 20%;
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sns {
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            color: black;
+            font-size: 35px;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .sns i {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .bside {
+            width: 50%;
+            height: 100%;
+            background-color: white;
+            display: flex;
+        }
+
+        .aaside {
+            width: 50%;
+            height: 100%;
+            background-color: white;
+            border-right: 1px solid lightgray;
+
+        }
+
+        .bbside {
+            width: 50%;
+            height: 100%;
+            background-color: white;
+            position: relative;
+        }
+
+        .udin {
+            width: 70%;
+            height: 100px;
+
+            line-height: 100px;
+            font-size: 50px;
+            font-weight: lighter;
+            margin: 300px 0 0 80px;
+        }
+
+        .text4 {
+            width: 80%;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 30px 0 0 80px;
+            font-weight: lighter;
+            font-size: 20px;
+        }
+
+        .xBox {
+            width: 100px;
+            height: 100px;
+            background-color: black;
+            color: white;
+            font-size: 80px;
+            text-align: center;
+            line-height: 100px;
+            font-weight: lighter;
+            position: absolute;
+            right: 0;
+            top: 0;
+            cursor: pointer;
+        }
+
+        /* 네비 시작 */
+        nav {
+            width: 100%;
+            height: 80px;
+            display: flex;
+            position: fixed;
+            top: 0;
+            z-index: 10;
+            background-color: transparent
+        }
+
+        .logo {
+            width: 15%;
+            height: 100%;
+            margin-left: 60px;
+            font-size: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        .menus {
+            width: 65%;
+            display: flex;
+            align-items: center;
+            gap: 70px;
+            font-weight: bold;
+        }
+
+        .icons {
+            width: 15%;
+            font-size: 30px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 25px;
+        }
+
+        /* 섹션 시작 */
+        section {
+            width: 95%;
+            height: 800px;
+            margin: 5px auto;
+            position: relative;
+            margin-top: 80px;
+        }
+
+        .container {
+            width: 100%;
+            height: 800px;
+            position: relative;
+        }
+
+        .img {
+            width: 100%;
+            height: 800px;
+            border-radius: 20px;
+            object-fit: cover;
+            transform: scaleX(0);
+            transition: all 1s linear;
+            overflow: hidden;
+        }
+
+        .active {
+            transform: scaleX(1);
+        }
+
+        .textBox {
+            width: 70%;
+            height: 30%;
+            color: white;
+            font-size: 60px;
+            font-weight: lighter;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* 모달 시작 */
+        .modalBox {
+            width: 19%;
+            height: 60%;
+            background-color: antiquewhite;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+        }
+
+        .on {
+            display: block;
+        }
+
+        .sigong {
+            width: 35%;
+            background-color: #543B18;
+            color: white;
+            text-align: center;
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin: 50px auto 0;
+        }
+
+        .review {
+            font-size: 40px;
+            color: #543B18;
+            text-align: center;
+        }
+
+        .wudin {
+            text-align: center;
+            padding-top: 10px;
+        }
+
+        .house {
+            width: 100%;
+            height: 200px;
+            text-align: center;
+            line-height: 200px;
+            font-size: 200px;
+        }
+
+        .black {
+            width: 100%;
+            height: 40px;
+            background-color: black;
+            position: absolute;
+            bottom: 0;
+            right: 0;
+        }
+
+        .btns {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+        }
+
+        .btns button {
+            background-color: rgb(86, 86, 86);
+            color: white;
+        }
+
+        /* 두번째 섹션 시작 */
+        #container2 {
+            display: flex;
+            height: 800px;
+        }
+
+        .leftSide {
+            width: 50%;
+            height: 800px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .leftText2 {
+            width: 100%;
+            height: 50px;
+            position: absolute;
+            top: 25%;
+            left: 10%;
+            font-size: 20px;
+            transition: all 0.5s linear;
+        }
+
+        .leftText2.move {
+            position: absolute;
+            top: 25%;
+            left: 0;
+        }
+
+        .leftText {
+            width: 100%;
+            font-size: 60px;
+            position: absolute;
+            top: 70%;
+            left: 50%;
+            transform: translate(-50%, -70%);
+            transition: all 1s linear;
+            font-weight: lighter;
+        }
+
+        .leftText.move {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .leftText3 {
+            width: 100%;
+            height: 100px;
+            position: absolute;
+            top: 85%;
+            font-weight: lighter;
+            transition: all 0.8s linear;
+        }
+
+        .leftText3.move {
+            position: absolute;
+            top: 75%;
+        }
+
+        .rightSide {
+            width: 50%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding-top: 40px;
+            /* justify-content: center; */
+        }
+
+        .smallImg {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .imgoutBox {
+            width: 100%;
+            height: 100%;
+            /* margin-top: 30px; */
+            position: relative;
+
+        }
+
+        .imgBox {
+            width: 100%;
+            height: 100%;
+            background-image: url(./img/woodin02.jpeg.jpg);
+            background-position: center;
+            background-size: cover;
+            border-radius: 10px;
+            transform: scale(1.1);
+            transition: all 0.5s linear;
+        }
+
+        .imgBox.move2 {
+            transform: scale(1);
+        }
+
+        .bottomText {
+            width: 100%;
+            height: 15%;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            padding-left: 50px;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.4);
+            color: white;
+            font-size: 25px;
+            margin: 0;
+        }
+
+
+        /* 세번째 섹션 시작 */
+        #container3 {
+            width: 100%;
+            height: 880px;
+            background-color: black;
+            margin-top: 100px;
+            color: white;
+            display: flex;
+        }
+
+        .leftSide3 {
+            width: 33%;
+            height: 100%;
+            position: relative;
+        }
+
+        .con3 {
+            width: 60%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .con3Text1 {
+            font-size: 20px;
+            position: absolute;
+            top: 200px;
+            left: 200px;
+            transition: all 0.5s linear;
+        }
+
+        .con3Text1.on3 {
+            position: absolute;
+            top: 200px;
+            left: 150px;
+        }
+
+        .con3Text2 {
+            font-size: 50px;
+            position: absolute;
+            top: 330px;
+            left: 150px;
+            transition: all 0.5s linear;
+        }
+
+        .con3Text2.on3 {
+            position: absolute;
+            top: 280px;
+            left: 150px;
+        }
+
+        .con3Text3 {
+            font-size: 25px;
+            font-weight: lighter;
+            position: absolute;
+            top: 550px;
+            left: 150px;
+            transition: all 0.5s linear;
+        }
+
+        .con3Text3.on3 {
+            position: absolute;
+            top: 500px;
+            left: 150px;
+        }
+
+        .con3Text3 div:nth-child(2) {
+            font-size: 16px;
+        }
+
+        .con3Text4 {
+            font-weight: lighter;
+            position: absolute;
+            top: 650px;
+            left: 150px;
+            transition: all 0.5s linear;
+        }
+
+        .con3Text4.on3 {
+            position: absolute;
+            top: 600px;
+            left: 150px;
+        }
+
+        .rightSide3 {
+            width: 67%;
+            height: 100%;
+        }
+
+        .con3Img {
+            width: 0;
+            height: 95%;
+            background-color: rebeccapurple;
+            background-image: url(./img/woodin03.jpg.jpg);
+            background-position: center;
+            background-size: cover;
+            border-radius: 10px;
+            margin-top: 15px;
+            transition: all 0.8s linear;
+        }
+
+        .con3Img.on3 {
+            width: 100%;
+        }
+
+        /* 세번째 섹션 시작 */
+        #container4 {}
+
+        .gallery {
+            padding-top: 90px;
+            font-size: 25px;
+            padding-left: 50px;
+            transition: all 0.8s linear;
+        }
+
+        .gallery.on {
+            padding-top: 90px;
+            padding-left: 0;
+        }
+
+        .best {
+            padding-top: 80px;
+            font-size: 50px;
+            font-weight: lighter;
+            transition: all 0.8s linear;
+        }
+
+        .best.on {
+            padding-top: 50px;
+        }
+
+        .con4imgBox {
+            width: 100%;
+            height: 500px;
+            margin-top: 90px;
+            display: flex;
+            gap: 10px;
+            border-bottom: 1px solid black;
+
+        }
+
+        .con4Img {
+            width: 25%;
+            height: 80%;
+        }
+
+        .con4Img div:nth-child(1) {
+            overflow: hidden;
+        }
+
+        .con4Img img {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            transition: all 0.5s linear;
+
+        }
+
+        .con4Img img:hover {
+            transform: scale(1.1);
+        }
+
+        .con4Text {
+            font-size: 20px;
+        }
+
+        .cursor {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none;
+            pointer-events: none;
+            z-index: 9999;
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s linear;
+        }
+
+        #container5 {
+            width: 100%;
+            height: 200px;
+        }
+
+        footer {
+            width: 100%;
+            height: 180px;
+            background-color: black;
+            color: #a19b9b;
+            display: flex;
+        }
+
+        .footlogo {
+            width: 15%;
+            font-size: 30px;
+            padding: 40px 0 0 30px;
+        }
+
+        .infos {
+            width: 60%;
+            padding-top: 40px;
+        }
+
+        .hoverBox {
+            width: 18%;
+            display: flex;
+            padding-top: 40px;
+            gap: 20px;
+            justify-content: flex-end;
+        }
+
+        .hover:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo"><img src="./img/woodinlogo.png" alt="woodin" /></div>
+        <div class="menus">
+            <div>WOODIN</div>
+            <div>PRODUCTS</div>
+            <div>SUPPORT</div>
+        </div>
+        <div class="icons">
+            <i class="ri-global-line"></i>
+            <i class="ri-search-line"></i>
+            <i class="ri-square-line" onclick="show()"></i>
+        </div>
+    </nav>
+    <div class="cursor"></div>
+    <section id="container1">
+        <div class="container">
+            <div class="img">
+                <img src="./img/woodin01jpeg.jpg" alt="woodin2" width="100%" height="100%" />
+            </div>
+            <div class="textBox">
+                <div class="text">CREATING HEALING SPACE IS<br>WOODIN HAUS'S TOP PRIORITY.</div>
+            </div>
+        </div>
+
+        <div class="modalBox" id="modalBox">
+            <div class="sigong">시공 리뷰 이벤트</div>
+            <div class="review">Review<br>Event</div>
+            <div class="wudin">우딘HAUS 제품으로 시공한 고객을 찾습니다!</div>
+            <div class="house"><i class="ri-home-2-line"></i></div>
+            <div class="black">
+                <div class="btns">
+                    <button>24시간 동안 다시 열람하지 않습니다.</button>
+                    <button id="closeBtn">닫기</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="container2">
+        <div class="leftSide">
+            <div class="leftText2" id="leftText2">BEST PRODUCT</div>
+            <div class="leftText" id="leftText">ECO-FRIENDLY AND<br>HIGH-QUALITY<br>PRODUCTS</div>
+            <div class="leftText3" id="leftTex3t">우딘 HAUS는 건강한 공간을 위한<br>최선의 선택을 합니다.</div>
+        </div> <!-- leftSide -->
+        <div class="rightSide">
+            <div class="smallImg">
+                <div class="imgoutBox">
+                    <div class="imgBox" id="imgBox"></div>
+                    <div class="bottomText">중문 ㅣ 제네로 시리즈</div>
+                </div>
+            </div>
+        </div> <!-- rightSide -->
+        </div><!-- section -->
+    </section>
+    <section id="container3">
+        <div class="leftSide3">
+            <div class="con3 con3Text1">SHOWROOM</div>
+            <div class="con3 con3Text2">
+                <div>WOODIN</div>
+                <div>SHOWROOM</div>
+            </div>
+            <div class="con3 con3Text3">
+                <div>우딘 전시장</div>
+                <div>인천 서구 북항로 122 (원창동) T.032-583-0160</div>
+            </div>
+            <div class="con3 con3Text4">VIEW MORE +</div>
+        </div>
+        <div class="rightSide3">
+            <div class="con3Img"></div>
+        </div>
+    </section>
+    <section id="container4">
+        <div class="gallery">GALLERY</div>
+        <div class="best">BEST QUALITY WELLNESS INTERIOR</div>
+        <div class="con4imgBox" id="con4imgBox">
+            <div class="con4Img">
+                <div><img src="./img/woodin04.jpg" alt="제네로 시리즈"></div>
+                <div class="con4Text">제네로 시리즈</div>
+            </div>
+            <div class="con4Img">
+                <div><img src="./img/woodin05.jpg" alt="비지오그란데"></div>
+                <div class="con4Text">비지오그란데</div>
+            </div>
+            <div class="con4Img">
+                <div><img src="./img/woodin06.jpg" alt="타공 양개"></div>
+                <div class="con4Text">타공 양개 도어</div>
+            </div>
+            <div class="con4Img">
+                <div><img src="./img/woodin07.jpg" alt="시그니처"></div>
+                <div class="con4Text">시그니처 도어</div>
+            </div>
+
+        </div>
+    </section>
+    <!-- 서브메뉴 박스 시작  -->
+    <div class="bigBox" id="bigBox">
+        <div class="submenuBox">
+            <aside>
+                <div class="logo2">우딘HAUS</div>
+                <div class="door">
+                    <div>도어</div>
+                    <div>FINO DOOR</div>
+                    <div>VISIOGRANDE</div>
+                    <div>TROCAL</div>
+                </div>
+                <div class="snss">
+                    <div class="sns"><i class="ri-youtube-fill"></i></div>
+                    <div class="sns"><i class="ri-instagram-fill"></i></div>
+                    <div class="sns"><i class="ri-map-pin-fill"></i></div>
+                </div>
+            </aside>
+
+            <div class="bside">
+                <div class="aaside">
+                    <div class="udin">WOODIN</div>
+                    <div class="text4">
+                        <div>브랜드</div>
+                        <div>스토리</div>
+                        <div>갤러리</div>
+                        <div>쇼룸</div>
+                    </div>
+                </div><!-- aa사이드  -->
+                <div class="bbside">
+                    <div class="udin">SUPPORT</div>
+                    <div class="text4">
+                        <div>카탈로그</div>
+                        <div>자주 묻는 질문</div>
+                        <div>A/S 접수</div>
+                        <div>시공매뉴얼</div>
+                        <div>대리점 문의</div>
+                    </div>
+                    <div class="xBox" id="xBox">X</div>
+                </div>
+            </div>
+
+        </div> <!-- 서브메뉴 박스   -->
+    </div>
+    <section id="container5">
+
+    </section>
+    <footer>
+        <div class="footlogo">우딘HAUS</div>
+        <div class="infos">
+            <div>사업자등록번호 137.81.48926 ㅣ ADD 인천 서구 북항로 54 (원창동 381-118)<br>TEL 032-583-0160 ㅣ FAX
+                032-583-0161<br><br>COPYRIGHT &COPY; 2022㈜우딘 RIGHTS RESERVED.</div>
+        </div>
+        <div class="hoverBox">
+            <div class="hover">개인정보보호정책</div>
+            <div class="hover">이메일무단수집거부</div>
+        </div>
+
+    </footer>
+    <script>
+        let closeBtn = document.getElementById("closeBtn")
+        let modalBox = document.getElementById("modalBox")
+
+        closeBtn.addEventListener("click", () => {
+            modalBox.classList.remove("on")
+        })
+
+        window.addEventListener("DOMContentLoaded", () => {
+            modalBox.classList.add("on")
+        })
+
+        function show() {
+            document.getElementById("bigBox").classList.add("on")
+        }
+
+        let xBox = document.getElementById("xBox")
+        let bigBox = document.getElementById("bigBox")
+
+        xBox.addEventListener("click", () => {
+            bigBox.classList.remove("on")
+        })
+
+
+        let section1 = document.getElementById("container1")
+        let section2 = document.getElementById("container2")
+        let section3 = document.getElementById("container3")
+        let section4 = document.getElementById("container4")
+        let section5 = document.getElementById("container5")
+        let img = document.querySelector(".img")
+
+        function startScroll() {
+            let sy = window.scrollY
+            let section1Top = section1.offsetTop
+            let section2Top = section2.offsetTop
+            let section3Top = section3.offsetTop
+            let navHeight = 80
+
+            console.log("section2Top", section2Top)
+
+            if (sy >= section1Top - navHeight && sy < section2Top - navHeight) {
+                img.classList.add("active")
+            } else {
+                img.classList.remove("active")
+            }
+        }
+        startScroll()
+        window.addEventListener("scroll", startScroll)
+
+
+        let leftText = document.getElementById("leftText")
+        let text = document.querySelector(".leftText")
+        let leftText2 = document.getElementById("leftText2")
+        let text2 = document.querySelector(".leftText2")
+        let leftText3 = document.getElementById("leftText3")
+        let text3 = document.querySelector(".leftText3")
+
+        function moveText() {
+            let sy = window.scrollY
+            let section2Top = section2.offsetTop
+            let section3Top = section3.offsetTop
+            let navHeight = 80
+            if (sy >= section2Top - navHeight && sy < section3Top - navHeight) {
+                text.classList.add("move")
+            } else {
+                text.classList.remove("move")
+            }
+        }
+        window.addEventListener("scroll", moveText)
+
+
+        function moveText2() {
+            let sy = window.scrollY
+            let section2Top = section2.offsetTop
+            let section3Top = section3.offsetTop
+            let navHeight = 80
+            if (sy >= section2Top - navHeight && sy < section3Top - navHeight) {
+                text2.classList.add("move")
+            } else {
+                text2.classList.remove("move")
+            }
+        }
+        window.addEventListener("scroll", moveText2)
+
+
+        function moveText3() {
+            let sy = window.scrollY
+            let section2Top = section2.offsetTop
+            let section3Top = section3.offsetTop
+            let navHeight = 80
+            if (sy >= section2Top - navHeight && sy < section3Top - navHeight) {
+                text3.classList.add("move")
+            } else {
+                text3.classList.remove("move")
+            }
+        }
+        window.addEventListener("scroll", moveText3)
+
+
+        let imgBox = document.getElementById("imgBox")
+        let scaleImg = document.querySelector(".imgBox")
+
+
+        function startImg() {
+            let sy = window.scrollY
+            let section2Top = section2.offsetTop
+            let section3Top = section3.offsetTop
+            let navHeight = 80
+
+            if (sy >= section2Top - navHeight && sy < section3Top - navHeight) {
+                scaleImg.classList.add("move2")
+            } else {
+                scaleImg.classList.remove("move2")
+            }
+        }
+        window.addEventListener("scroll", startImg)
+
+        function startCon3() {
+            let sy = window.scrollY
+            let navHeight = 80
+            let section3Top = section3.offsetTop
+            let section4Top = section4.offsetTop
+            let con3Img = document.querySelector(".con3Img")
+            let con3Text1 = document.querySelector(".con3Text1")
+            let con3Text2 = document.querySelector(".con3Text2")
+            let con3Text3 = document.querySelector(".con3Text3")
+            let con3Text4 = document.querySelector(".con3Text4")
+
+            if (sy >= section3Top - 150 && sy < section4Top - navHeight) {
+                con3Img.classList.add("on3")
+                con3Text1.classList.add("on3")
+                con3Text2.classList.add("on3")
+                con3Text3.classList.add("on3")
+                con3Text4.classList.add("on3")
+
+            } else {
+                con3Img.classList.remove("on3")
+                con3Text1.classList.remove("on3")
+                con3Text2.classList.remove("on3")
+                con3Text3.classList.remove("on3")
+                con3Text4.classList.remove("on3")
+            }
+        }
+        window.addEventListener("scroll", startCon3)
+
+        let cursor = document.querySelector(".cursor")
+        let con4imgBox = document.getElementById("con4imgBox")
+        function showcursor() {
+            let sy = window.scrollY
+            let navHeight = 80
+            let section4Top = section4.offsetTop
+            let section5Top = section5.offsetTop
+            let gallery = document.querySelector(".gallery")
+            let best = document.querySelector(".best")
+
+            if (sy >= section4Top - navHeight && sy < section5Top - navHeight) {
+                cursor.style.display = "block"
+                best.classList.add("on")
+                gallery.classList.add("on")
+            } else {
+                cursor.style.display = "none"
+                best.classList.remove("on")
+                gallery.classList.remove("on")
+            }
+            document.addEventListener("mousemove", (e) => {
+                cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`
+            })
+        }
+        window.addEventListener("scroll", showcursor)
+
+    </script>
+
+</body>
+
+</html>
